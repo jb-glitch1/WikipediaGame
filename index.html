@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily WikiRace</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏁</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="topbar-inner">
+      <span class="logo">🏁 Daily WikiRace</span>
+      <div id="hud" class="hidden">
+        <span id="hud-timer">0:00</span>
+        <span class="hud-sep">·</span>
+        <span id="hud-clicks">0 clicks</span>
+        <span class="hud-sep">·</span>
+        <span class="hud-target">🎯 <span id="hud-target-title"></span></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Start screen -->
+    <section id="screen-start" class="screen card">
+      <h1>Daily WikiRace <span id="puzzle-number"></span></h1>
+      <p class="tagline">Race from one Wikipedia article to another using only the links on the page. Everyone gets the same puzzle each day.</p>
+      <div class="route">
+        <div class="route-endpoint">
+          <div class="route-label">Start</div>
+          <div class="route-title" id="start-title"></div>
+        </div>
+        <div class="route-arrow">→</div>
+        <div class="route-endpoint">
+          <div class="route-label">Target</div>
+          <div class="route-title" id="target-title"></div>
+          <div class="route-desc" id="target-desc"></div>
+        </div>
+      </div>
+      <ul class="rules">
+        <li>⏱ The clock runs the whole time — score is your time plus <strong>20s per click</strong>.</li>
+        <li>🔗 Only blue article links work. No search, no cheating.</li>
+        <li>↩️ Going back is allowed, but it counts as a click.</li>
+      </ul>
+      <button id="btn-start" class="btn btn-primary">Start the race</button>
+    </section>
+
+    <!-- Game screen -->
+    <section id="screen-game" class="screen hidden">
+      <div id="game-controls">
+        <button id="btn-back" class="btn btn-small" disabled>↩ Back (+1 click)</button>
+        <span id="current-article" class="current-article"></span>
+        <button id="btn-giveup" class="btn btn-small btn-danger">Give up</button>
+      </div>
+      <div id="article-loading" class="loading hidden"><div class="spinner"></div></div>
+      <article id="article"></article>
+    </section>
+
+    <!-- Result screen -->
+    <section id="screen-result" class="screen card hidden">
+      <h1 id="result-heading"></h1>
+      <div id="result-stats" class="stats"></div>
+      <div id="result-path" class="path"></div>
+      <div class="result-buttons">
+        <button id="btn-share" class="btn btn-primary">Copy result 📋</button>
+        <button id="btn-share-path" class="btn">Copy with path</button>
+      </div>
+      <p id="share-feedback" class="share-feedback"></p>
+      <p class="comeback">New puzzle at midnight. Send your score to the group chat 👀</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Content from <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>, licensed under CC BY-SA.</p>
+  </footer>
+
+  <script src="data/puzzles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
